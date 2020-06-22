@@ -9,6 +9,15 @@ The MLOps.NET solution is automatically tested with unit and integration tests. 
 
 To run the automated test suite, build the solution, open the Test explorer and select to run all tests.
 
+### Azure Integration Tests
+To run the Azure integration tests you'll need a Docker container running an instance of Azurite.
+* [Install Docker Desktop](https://www.docker.com/products/docker-desktop)
+* Open up a command prompt and pull down and start the latest Azureite image
+
+`docker run -p 10000:10000 -p 10001:10001 mcr.microsoft.com/azure-storage/azurite`
+
+* Run the integration tests
+
 ### SQL Server Integration Tests
 To run the SQL Server integration tests you'll need either a local installation of SQL Server or a Docker container running an instance.
 The recommended approach is to spin up an SQL Server Docker using the following steps:
