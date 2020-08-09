@@ -32,3 +32,11 @@ The recommended approach is to spin up an SQL Server Docker using the following 
 
 * Run the integration tests
 
+### AWS Integration Tests
+To run the AWS (S3 bucket integration test) you'll need to pull down an start a container image of an S3 bucket emulator.
+
+* [Install Docker Desktop](https://www.docker.com/products/docker-desktop)
+* Open a command prompt and run
+`docker run -p 9090:9090 -p 9191:9191 -t adobe/s3mock`
+
+* Run the integration tests
