@@ -40,3 +40,23 @@ To run the AWS (S3 bucket integration test) you'll need to pull down an start a 
 `docker run -p 9090:9090 -p 9191:9191 -t adobe/s3mock`
 
 * Run the integration tests
+
+## Migrations
+MLOps.NET utilizes EF Core under the surface to connect to various storage providers, e.g. SQL Server, SQLite and Cosmos Db. For the relational storage providers, we need to create migrations for any changes that are done to the underlying model. Each relational storage provider has its own DbContext, e.g. `MLOpsSQLDbContext` in `MLOps.NET.SQLServer` which specifies any provider specific entity configuration by passing in their specific `OnModelCreating` func. Each storage provider requires its own set of migrations, although they are nearly unique, which is why you'll see a `Migrations` folder in both `MLOps.NET.SQLServer` as well as in `MLOps.NET.SQLite`.
+
+Before adding a migration, ensure that the following agnostic steps are completed.
+- Complete any model changes to one or more entities, e.g. add a new property or relationship 
+- Ensure that their respective `IEntityConfigurations` have been updated (can be found in the `MLOps.NET` project under `Storage -> EntityMaps`)
+- If adding a new entity/table, update `CosmosEntityConfigurator.cs` to map to a container and `RelationalEntityConfigurator.cs` to map to a table
+
+### SQL Server
+- Set the start-up project to `MLOps.NET.SQLServer'
+- Open the Package-Manager console in Visual Studio
+- Set the default project to `MLOps.NET.SQLServer`
+- Execute the following command `Add-Migration NameOfMigrationHere`
+
+### SQLite
+- Set the start-up project to `MLOps.NET.SQLite'
+- Open the Package-Manager console in Visual Studio
+- Set the default project to `MLOps.NET.SQLite`
+- Execute the following command `Add-Migration NameOfMigrationHere`
