@@ -54,9 +54,11 @@ Before adding a migration, ensure that the following agnostic steps are complete
 - Open the Package-Manager console in Visual Studio
 - Set the default project to `MLOps.NET.SQLServer`
 - Execute the following command `Add-Migration NameOfMigrationHere`
+- Since we require XML comments for public members, you'll have some build errors. Either suppress them or add a dummy comment
 
 ### SQLite
 - Set the start-up project to `MLOps.NET.SQLite`
 - Open the Package-Manager console in Visual Studio
 - Set the default project to `MLOps.NET.SQLite`
 - Execute the following command `Add-Migration NameOfMigrationHere`
+- Since we require XML comments for public members, you'll have some build errors. Either suppress them or add a dummy comment
