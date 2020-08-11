@@ -50,13 +50,13 @@ Before adding a migration, ensure that the following agnostic steps are complete
 - If adding a new entity/table, update `CosmosEntityConfigurator.cs` to map to a container and `RelationalEntityConfigurator.cs` to map to a table
 
 ### SQL Server
-- Set the start-up project to `MLOps.NET.SQLServer'
+- Set the start-up project to `MLOps.NET.SQLServer`
 - Open the Package-Manager console in Visual Studio
 - Set the default project to `MLOps.NET.SQLServer`
 - Execute the following command `Add-Migration NameOfMigrationHere`
 
 ### SQLite
-- Set the start-up project to `MLOps.NET.SQLite'
+- Set the start-up project to `MLOps.NET.SQLite`
 - Open the Package-Manager console in Visual Studio
 - Set the default project to `MLOps.NET.SQLite`
 - Execute the following command `Add-Migration NameOfMigrationHere`
