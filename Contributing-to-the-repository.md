@@ -9,6 +9,12 @@ The MLOps.NET solution is automatically tested with unit and integration tests. 
 
 To run the automated test suite, build the solution, open the Test explorer and select to run all tests.
 
+### General
+MLOps.NET uses a private Docker registry running in a container to test against.
+To start this image, execute the following command:
+
+`docker run -d -p 5000:5000 --name registry registry:2`
+
 ### Azure Integration Tests
 To run the Azure integration tests you'll need a Docker container running an instance of Azurite.
 * [Install Docker Desktop](https://www.docker.com/products/docker-desktop)
